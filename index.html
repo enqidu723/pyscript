@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error_Type</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2026.2.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2026.2.1/core.js"></script>
+    <script src="https://cdn.staticfile.org/jquery/3.2.1/jquery.min.js"></script>
+    <script>
+        $(function () {
+            $("#upload").click(function () {
+                console.info("click");
+                $.ajax({
+                    url: 'http://192.168.5.77:5000/upload',
+                    type: 'POST',
+                    cache: false,
+                    data: new FormData($('#uploadForm')[0]),
+                    processData: false,
+                    contentType: false,
+                    success:function (res) {
+                        alert(res);
+                    }
+                });
+
+            });
+    </script>
+
+</head>
+<body>
+    <form id="uploadForm" method="post" enctype="multipart/form-data">
+        <label for="file">选择文件：</label>
+        <input type="file" id="file" name="file">
+        <button id="upload" type="button">上传</button>
+    </form>
+    <script src="jetbrains://pycharm/navigate/reference?project=classification_demo_1.py&path=templates/upload.js"></script>
+    <script type="py" src="jetbrains://pycharm/navigate/reference?project=classification_demo_1.py&path=templates/code11.py" config='{"packages":["arrr", "numberwang"]}'></script>
+</body>
+</html>
